@@ -48,6 +48,14 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.9", "3.11", "3.13"]
+        exclude:
+          # actions/setup-python currently has no Python 3.9 tool-cache build
+          # for ubuntu-24.04; use the still-supported ubuntu-22.04 image for 3.9.
+          - os: ubuntu-latest
+            python: "3.9"
+        include:
+          - os: ubuntu-22.04
+            python: "3.9"
     steps:
       - uses: actions/checkout@v4
 
