@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="96" viewBox="0 0 320 96" role="img" aria-label="ropenpyxl logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102a43"/>
+      <stop offset="1" stop-color="#1f7a8c"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="96" rx="18" fill="url(#g)"/>
+  <rect x="22" y="24" width="48" height="48" rx="8" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <path d="M32 38h28M32 48h28M32 58h16" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <text x="88" y="59" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">ropenpyxl</text>
+</svg>

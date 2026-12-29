@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.pyi text eol=lf
+*.rs text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.xlsx binary
+*.xlsm binary
+*.xlsb binary
+*.ods binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.whl binary
+*.gz binary

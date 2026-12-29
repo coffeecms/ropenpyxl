@@ -1,0 +1,54 @@
+site_name: ropenpyxl
+site_url: https://coffeecms.github.io/ropenpyxl/
+site_description: >-
+  ropenpyxl is an ultra-fast Rust-powered Excel reader and writer for Python —
+  a high-performance openpyxl and XlsxWriter alternative built on calamine and
+  rust_xlsxwriter. Developed by MintSource (https://mintsource.dev).
+site_author: MintSource
+copyright: Copyright &copy; 2026 <a href="https://mintsource.dev/?utm_source=docs&utm_medium=docs&utm_campaign=ropenpyxl&utm_content=copyright">MintSource</a> — independent software studio
+repo_url: https://github.com/coffeecms/ropenpyxl
+repo_name: coffeecms/ropenpyxl
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+nav:
+  - Home: index.md
+  - Migration guide: migration.md
+  - Architecture: architecture.md
+  - API reference: api.md
+  - Performance: performance.md
+  - Development & MintSource: development.md
+  - Tiếng Việt: vi/README.md
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  palette:
+    primary: teal
+    accent: amber
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/coffeecms
+      name: coffeecms on GitHub
+    - icon: material/web
+      link: https://mintsource.dev/?utm_source=docs&utm_medium=docs&utm_campaign=ropenpyxl&utm_content=social
+      name: MintSource — software studio
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences

@@ -1,0 +1,121 @@
+[build-system]
+requires = ["maturin>=1.8,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "ropenpyxl"
+version = "1.0.0"
+description = "Ultra-fast Excel reader and writer for Python (openpyxl/XlsxWriter alternative) by MintSource"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "MintSource" }]
+maintainers = [{ name = "MintSource" }]
+keywords = [
+  "excel",
+  "xlsx",
+  "xlsm",
+  "spreadsheet",
+  "openpyxl",
+  "xlsxwriter",
+  "openpyxl alternative",
+  "xlsxwriter alternative",
+  "fast excel python",
+  "rust excel",
+  "calamine",
+  "rust_xlsxwriter",
+  "pyo3",
+  "mintsource",
+  "coffeecms",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Rust",
+  "Topic :: Office/Business :: Financial :: Spreadsheet",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.5"]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "hypothesis>=6.100",
+  "openpyxl>=3.1",
+  "XlsxWriter>=3.2",
+  "psutil>=5.9",
+  "PyYAML>=6.0",
+  "maturin>=1.8,<2.0",
+]
+benchmark = ["pytest-benchmark>=4.0", "openpyxl>=3.1", "XlsxWriter>=3.2", "psutil>=5.9"]
+docs = ["mkdocs-material>=9.5"]
+
+[project.scripts]
+ropenpyxl = "ropenpyxl.cli:main"
+
+[project.urls]
+Homepage = "https://mintsource.dev/?utm_source=pypi&utm_medium=project_url&utm_campaign=ropenpyxl"
+"MintSource (Developer)" = "https://mintsource.dev/?utm_source=pypi&utm_medium=project_url&utm_campaign=ropenpyxl&utm_content=developer"
+Repository = "https://github.com/coffeecms/ropenpyxl"
+Documentation = "https://github.com/coffeecms/ropenpyxl#readme"
+Changelog = "https://github.com/coffeecms/ropenpyxl/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/coffeecms/ropenpyxl/issues"
+"Source Code" = "https://github.com/coffeecms/ropenpyxl"
+"MintSource Rust catalogue" = "https://mintsource.dev/categories/rust-projects-libraries?utm_source=pypi&utm_medium=project_url&utm_campaign=ropenpyxl"
+"MintSource services" = "https://mintsource.dev/jobs?utm_source=pypi&utm_medium=project_url&utm_campaign=ropenpyxl"
+
+[tool.maturin]
+python-source = "python"
+module-name = "ropenpyxl._core"
+features = ["pyo3/extension-module"]
+include = [
+  { path = "python/ropenpyxl/py.typed", format = "sdist" },
+  { path = "python/ropenpyxl/_core.pyi", format = "sdist" },
+  { path = "README.md", format = "sdist" },
+  { path = "CHANGELOG.md", format = "sdist" },
+  { path = "LICENSE", format = "sdist" },
+  { path = "assets/**", format = "sdist" },
+]
+strip = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+  "slow: tests that take more than a few seconds",
+  "benchmark: performance regression smoke tests",
+  "hypothesis: property-based tests",
+  "interop: interoperability tests against openpyxl / XlsxWriter",
+]
+filterwarnings = [
+  "error",
+  "ignore::DeprecationWarning:pkg_resources.*",
+  "ignore::DeprecationWarning:openpyxl.*",
+]
+
+[tool.coverage.run]
+source = ["ropenpyxl"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_lines = [
+  "pragma: no cover",
+  "if TYPE_CHECKING:",
+  "raise NotImplementedError",
+]

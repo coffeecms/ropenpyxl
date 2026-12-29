@@ -1,0 +1,137 @@
+{
+  "generated_at": "2026-12-29T05:25:38+00:00",
+  "rows": 100000,
+  "columns": 10,
+  "cells": 1000000,
+  "file_size_bytes": {
+    "ropenpyxl_low_memory": 6021336,
+    "ropenpyxl_standard": 6124813,
+    "xlsxwriter": 5995856
+  },
+  "versions": {
+    "ropenpyxl": "1.0.0",
+    "python": "3.11.2",
+    "openpyxl": "3.1.5",
+    "XlsxWriter": "3.2.9",
+    "platform": "Windows-10-10.0.26200-SP0"
+  },
+  "results": [
+    {
+      "group": "write",
+      "engine": "ropenpyxl",
+      "mode": "write_only low_memory",
+      "seconds": 0.706,
+      "rows": 100000,
+      "cells": 1000000,
+      "rss_before_mb": 67.6,
+      "rss_after_mb": 68.1,
+      "relative_to_ropenpyxl": 1.0,
+      "speedup_vs_ropenpyxl": 1.0,
+      "cells_per_second": 1416431
+    },
+    {
+      "group": "write",
+      "engine": "ropenpyxl",
+      "mode": "write_only standard",
+      "seconds": 0.7467,
+      "rows": 100000,
+      "cells": 1000000,
+      "rss_before_mb": 68.1,
+      "rss_after_mb": 68.9,
+      "relative_to_ropenpyxl": 1.06,
+      "speedup_vs_ropenpyxl": 1.0,
+      "cells_per_second": 1339226
+    },
+    {
+      "group": "write",
+      "engine": "XlsxWriter",
+      "mode": "constant_memory",
+      "seconds": 6.9258,
+      "rows": 100000,
+      "cells": 1000000,
+      "rss_before_mb": 68.9,
+      "rss_after_mb": 73.4,
+      "relative_to_ropenpyxl": 9.81,
+      "speedup_vs_ropenpyxl": 9.81,
+      "cells_per_second": 144388
+    },
+    {
+      "group": "write",
+      "engine": "openpyxl",
+      "mode": "write_only",
+      "seconds": 6.2131,
+      "rows": 100000,
+      "cells": 1000000,
+      "rss_before_mb": 73.4,
+      "rss_after_mb": 92.3,
+      "relative_to_ropenpyxl": 8.8,
+      "speedup_vs_ropenpyxl": 8.8,
+      "cells_per_second": 160950
+    },
+    {
+      "group": "write",
+      "engine": "openpyxl",
+      "mode": "default (in-memory)",
+      "seconds": 7.3143,
+      "rows": 100000,
+      "cells": 1000000,
+      "rss_before_mb": 92.3,
+      "rss_after_mb": 299.9,
+      "relative_to_ropenpyxl": 10.36,
+      "speedup_vs_ropenpyxl": 10.36,
+      "cells_per_second": 136718
+    },
+    {
+      "group": "read",
+      "engine": "ropenpyxl",
+      "mode": "read_only values_only",
+      "seconds": 1.1983,
+      "rows": 100000,
+      "cells": 1000000,
+      "rss_before_mb": 97.6,
+      "rss_after_mb": 96.4,
+      "relative_to_ropenpyxl": 1.0,
+      "speedup_vs_ropenpyxl": 1.0,
+      "cells_per_second": 834516
+    },
+    {
+      "group": "read",
+      "engine": "ropenpyxl",
+      "mode": "read_only formulas",
+      "seconds": 1.2182,
+      "rows": 100000,
+      "cells": 1000000,
+      "rss_before_mb": 96.4,
+      "rss_after_mb": 96.9,
+      "relative_to_ropenpyxl": 1.02,
+      "speedup_vs_ropenpyxl": 1.0,
+      "cells_per_second": 820883
+    },
+    {
+      "group": "read",
+      "engine": "openpyxl",
+      "mode": "read_only",
+      "seconds": 5.6676,
+      "rows": 100000,
+      "cells": 1000000,
+      "rss_before_mb": 96.0,
+      "rss_after_mb": 113.8,
+      "relative_to_ropenpyxl": 4.73,
+      "speedup_vs_ropenpyxl": 4.73,
+      "cells_per_second": 176442
+    },
+    {
+      "group": "read",
+      "engine": "openpyxl",
+      "mode": "default (in-memory)",
+      "seconds": 8.8071,
+      "rows": 100000,
+      "cells": 1000000,
+      "rss_before_mb": 97.7,
+      "rss_after_mb": 478.6,
+      "relative_to_ropenpyxl": 7.35,
+      "speedup_vs_ropenpyxl": 7.35,
+      "cells_per_second": 113545
+    }
+  ]
+}

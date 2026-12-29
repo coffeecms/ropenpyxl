@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{#
+  SEO + developer attribution layer for the ropenpyxl documentation site.
+  - canonical URLs and sitemap.xml come from mkdocs.yml `site_url`
+  - JSON-LD describes the SoftwareApplication, publisher MintSource and FAQ
+  - all marketing links to mintsource.dev carry UTM parameters for attribution
+#}
+
+{% block extrahead %}
+  {{ super() }}
+  {# theme emits <meta name="author"> from mkdocs.yml `site_author: MintSource` #}
+  <meta name="keywords" content="ropenpyxl, Rust Excel Python, openpyxl alternative, XlsxWriter alternative, fast Excel reader Python, xlsx writer Rust, calamine, rust_xlsxwriter, PyO3, pandas Excel, MintSource, coffeecms">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ropenpyxl documentation">
+  <meta property="og:title" content="{{ page.title }} — ropenpyxl">
+  <meta property="og:description" content="{{ page.meta.description if page.meta and page.meta.description else config.site_description }}">
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ page.title }} — ropenpyxl">
+  <meta name="twitter:description" content="{{ page.meta.description if page.meta and page.meta.description else config.site_description }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://github.com/coffeecms/ropenpyxl#software",
+        "name": "ropenpyxl",
+        "alternateName": [
+          "ropenpyxl — Rust Excel library for Python",
+          "openpyxl alternative",
+          "XlsxWriter alternative"
+        ],
+        "description": "Ultra-fast Excel reader and writer for Python, powered by Rust (calamine + rust_xlsxwriter). A high-performance openpyxl and XlsxWriter alternative with streaming reads and writes, style and formula preservation, pandas adapters and a CLI.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Spreadsheet library",
+        "operatingSystem": "Windows, macOS, Linux",
+        "programmingLanguage": ["Python", "Rust"],
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/coffeecms/ropenpyxl",
+        "url": "https://github.com/coffeecms/ropenpyxl",
+        "downloadUrl": "https://pypi.org/project/ropenpyxl/",
+        "keywords": "ropenpyxl, Excel, Python, Rust, openpyxl alternative, XlsxWriter alternative, xlsx, xlsm, xlsb, ods, calamine, rust_xlsxwriter, PyO3, pandas, MintSource",
+        "author": {
+          "@type": "Organization",
+          "name": "MintSource",
+          "url": "https://mintsource.dev/?utm_source=docs&utm_medium=schema&utm_campaign=ropenpyxl&utm_content=author"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "MintSource",
+          "url": "https://mintsource.dev/?utm_source=docs&utm_medium=schema&utm_campaign=ropenpyxl&utm_content=publisher"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://github.com/coffeecms/ropenpyxl"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://coffeecms.github.io/ropenpyxl/#website",
+        "name": "ropenpyxl documentation",
+        "url": "https://coffeecms.github.io/ropenpyxl/",
+        "inLanguage": "en",
+        "publisher": {"@id": "https://github.com/coffeecms/ropenpyxl#software"},
+        "about": {"@id": "https://github.com/coffeecms/ropenpyxl#software"}
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://github.com/coffeecms/ropenpyxl#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is ropenpyxl faster than openpyxl and XlsxWriter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes on our published 1,000,000-cell benchmark: streaming writes were 9.8x faster than XlsxWriter constant_memory, 8.8x faster than openpyxl write_only and 10.4x faster than openpyxl's default writer; streaming reads were 4.7x faster than openpyxl read_only and 7.4x faster than its default loader, while memory stayed flat."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can ropenpyxl replace openpyxl or XlsxWriter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For common workflows — streaming read and write, styles, formulas, merged cells, hyperlinks, images, Autofilter, freeze panes, document properties, records and pandas DataFrames — yes. Charts, pivot tables, conditional formatting and editable preservation of layout objects are not implemented in v1.0."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who develops ropenpyxl?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ropenpyxl is developed and maintained by MintSource, an independent software studio building production-ready code on Rust, Go and PostgreSQL. Source code is at https://github.com/coffeecms/ropenpyxl and the studio is at https://mintsource.dev."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is ropenpyxl free for commercial use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ropenpyxl is open-source software under the MIT License. Commercial custom development, audits and production support can be commissioned from MintSource at https://mintsource.dev/jobs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+{% endblock %}

@@ -1,0 +1,36 @@
+[package]
+name = "ropenpyxl"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.89"
+description = "Ultra-fast Excel reader and writer for Python, powered by calamine and rust_xlsxwriter"
+license = "MIT"
+authors = ["MintSource"]
+repository = "https://github.com/coffeecms/ropenpyxl"
+homepage = "https://mintsource.dev/?utm_source=crates&utm_medium=package_metadata&utm_campaign=ropenpyxl"
+documentation = "https://github.com/coffeecms/ropenpyxl#readme"
+readme = "README.md"
+keywords = ["excel", "xlsx", "spreadsheet", "openpyxl", "xlsxwriter"]
+categories = ["command-line-utilities", "science"]
+# Keep build outputs and local environments out of the source distribution.
+exclude = ["dist/**", "dist_test/**", "target/**", ".venv/**", "**/__pycache__/**", ".pytest_cache/**", ".hypothesis/**"]
+
+[lib]
+name = "_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+calamine = "0.41.0"
+rust_xlsxwriter = { version = "0.107.0", features = ["constant_memory"] }
+pyo3 = { version = "0.30.1", features = ["extension-module", "abi3-py39"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "unwind"
+
+[profile.bench]
+opt-level = 3
+lto = "thin"

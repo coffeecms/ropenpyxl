@@ -1,0 +1,19 @@
+{
+  "sample_rows": 500,
+  "files": [
+    "assets/logo.png",
+    "assets/logo.svg",
+    "assets/manifest.json",
+    "assets/sample_data.csv",
+    "assets/sample_sales.xlsx",
+    "tests/assets/basic.xlsx",
+    "tests/assets/formulas_cached.xlsx",
+    "tests/assets/large_5000.xlsx",
+    "tests/assets/logo.png",
+    "tests/assets/manifest.json",
+    "tests/assets/minimal.ods",
+    "tests/assets/sample_sales.xlsx",
+    "tests/assets/styled.xlsx",
+    "tests/assets/types.xlsx"
+  ]
+}
